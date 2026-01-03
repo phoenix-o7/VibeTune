@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { RecommendationForm, type FormData } from "./recommendation-form";
 import { RecommendationList } from "./recommendation-list";
 import { generateMusicRecommendations, type MusicRecommendationOutput } from "@/ai/flows/generate-music-recommendations";
@@ -11,6 +11,12 @@ export function VibeTuneClient() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
 
   const handleGetRecommendations = async (data: FormData) => {
     setIsLoading(true);
@@ -37,6 +43,10 @@ export function VibeTuneClient() {
       setIsLoading(false);
     }
   };
+
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <div className="mt-8 w-full max-w-4xl">
