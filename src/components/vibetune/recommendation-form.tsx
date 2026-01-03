@@ -23,7 +23,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { moods, languages, genres, releasePeriods } from "@/lib/data";
 import { Loader2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const formSchema = z.object({
   mood: z.string({ required_error: "Please select a mood." }),
@@ -50,9 +50,9 @@ export function RecommendationForm({ onSubmit, isLoading }: RecommendationFormPr
     },
   });
 
-  useState(() => {
+  useEffect(() => {
     setIsClient(true);
-  });
+  }, []);
   
   if (!isClient) {
     return null;
@@ -76,13 +76,13 @@ export function RecommendationForm({ onSubmit, isLoading }: RecommendationFormPr
                       className="grid grid-cols-2 gap-2 pt-2 sm:grid-cols-3 md:grid-cols-5"
                     >
                       {moods.map((mood) => (
-                        <FormItem key={mood}>
+                        <FormItem key={mood} className="flex items-center space-x-2 space-y-0">
                           <FormControl>
-                            <RadioGroupItem value={mood} id={mood} className="sr-only" />
+                            <RadioGroupItem value={mood} id={mood} className="peer sr-only" />
                           </FormControl>
                           <FormLabel
                             htmlFor={mood}
-                            className="w-full cursor-pointer rounded-full border-2 border-muted bg-transparent px-4 py-2 text-center text-sm font-medium text-muted-foreground transition-all hover:border-primary/50 hover:bg-primary/10 has-[:checked]:border-primary has-[:checked]:bg-primary/20 has-[:checked]:text-primary-foreground has-[:checked]:font-semibold"
+                            className="w-full cursor-pointer rounded-full border-2 border-muted bg-transparent px-4 py-2 text-center text-sm font-medium text-muted-foreground transition-all hover:border-primary/50 hover:bg-primary/10 peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/20 peer-data-[state=checked]:text-primary peer-data-[state=checked]:font-semibold"
                           >
                             {mood}
                           </FormLabel>
