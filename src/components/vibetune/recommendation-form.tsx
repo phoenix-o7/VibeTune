@@ -66,14 +66,14 @@ export function RecommendationForm({ onSubmit, isLoading }: RecommendationFormPr
                       className="grid grid-cols-2 gap-2 pt-2 sm:grid-cols-3 md:grid-cols-5"
                     >
                       {moods.map((mood) => (
-                        <FormItem key={mood} className="flex items-center space-x-2 space-y-0">
-                          <FormControl>
-                            <RadioGroupItem value={mood} id={mood} className="sr-only" />
-                          </FormControl>
+                        <FormItem key={mood}>
                           <FormLabel
                             htmlFor={mood}
                             className="w-full cursor-pointer rounded-full border border-border bg-transparent px-4 py-2 text-center text-sm font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground has-[:checked]:border-transparent has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:checked]:font-semibold"
                           >
+                             <FormControl>
+                              <RadioGroupItem value={mood} id={mood} className="sr-only" />
+                            </FormControl>
                             {mood}
                           </FormLabel>
                         </FormItem>
