@@ -23,6 +23,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { moods, languages, genres, releasePeriods } from "@/lib/data";
 import { Loader2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { useState } from "react";
 
 const formSchema = z.object({
   mood: z.string({ required_error: "Please select a mood." }),
@@ -39,6 +40,7 @@ interface RecommendationFormProps {
 }
 
 export function RecommendationForm({ onSubmit, isLoading }: RecommendationFormProps) {
+  const [isClient, setIsClient] = useState(false);
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -48,8 +50,16 @@ export function RecommendationForm({ onSubmit, isLoading }: RecommendationFormPr
     },
   });
 
+  useState(() => {
+    setIsClient(true);
+  });
+  
+  if (!isClient) {
+    return null;
+  }
+
   return (
-    <Card className="w-full border border-border/30 bg-card/60 shadow-lg backdrop-blur-lg">
+    <Card className="w-full border-border bg-background/50 shadow-lg backdrop-blur-lg">
       <CardContent className="p-6">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
@@ -67,13 +77,13 @@ export function RecommendationForm({ onSubmit, isLoading }: RecommendationFormPr
                     >
                       {moods.map((mood) => (
                         <FormItem key={mood}>
+                          <FormControl>
+                            <RadioGroupItem value={mood} id={mood} className="sr-only" />
+                          </FormControl>
                           <FormLabel
                             htmlFor={mood}
-                            className="w-full cursor-pointer rounded-full border border-border bg-transparent px-4 py-2 text-center text-sm font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground has-[:checked]:border-transparent has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:checked]:font-semibold"
+                            className="w-full cursor-pointer rounded-full border-2 border-muted bg-transparent px-4 py-2 text-center text-sm font-medium text-muted-foreground transition-all hover:border-primary/50 hover:bg-primary/10 has-[:checked]:border-primary has-[:checked]:bg-primary/20 has-[:checked]:text-primary-foreground has-[:checked]:font-semibold"
                           >
-                             <FormControl>
-                              <RadioGroupItem value={mood} id={mood} className="sr-only" />
-                            </FormControl>
                             {mood}
                           </FormLabel>
                         </FormItem>

@@ -14,7 +14,7 @@ interface RecommendationCardProps {
 export function RecommendationCard({ song, index }: RecommendationCardProps) {
   return (
     <Card
-      className="animate-fade-in-up flex h-full flex-col border border-border/30 bg-card/60 opacity-0 shadow-lg backdrop-blur-lg transition-all hover:border-primary/50 hover:shadow-primary/20"
+      className="animate-fade-in-up flex h-full transform-gpu flex-col border-border bg-background/50 opacity-0 shadow-lg backdrop-blur-lg transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary/50 hover:shadow-primary/20 hover:shadow-lg"
       style={{ animationDelay: `${index * 100}ms` }}
     >
       <CardHeader>
